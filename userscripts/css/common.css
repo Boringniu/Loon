@@ -1,4 +1,46 @@
-/* 油猴公共样式测试 */
-body {
-    outline: 3px solid red !important;
+
+// 油猴公共 CSS 工具库
+
+:root {
+    --us-primary: #2563eb;
+    --us-bg: #ffffff;
+    --us-text: #333333;
+    --us-radius: 8px;
+}
+
+/* 隐藏元素 */
+.us-hidden {
+    display: none !important;
+}
+
+/* 居中布局 */
+.us-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 圆角容器 */
+.us-card {
+    padding: 12px;
+    border-radius: var(--us-radius);
+    background: var(--us-bg);
+    color: var(--us-text);
+}
+
+/* 主要按钮 */
+.us-button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: var(--us-radius);
+    background: var(--us-primary);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* 小屏幕适配 */
+@media (max-width: 600px) {
+    .us-card {
+        padding: 10px;
+    }
 }
