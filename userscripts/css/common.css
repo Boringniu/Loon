@@ -1,0 +1,4 @@
+/* 油猴公共样式测试 */
+body {
+    outline: 3px solid red !important;
+}
