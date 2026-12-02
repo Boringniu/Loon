@@ -1,0 +1,1254 @@
+unified-delay: true
+geodata-mode: false
+geodata-loader: memconservative
+geo-auto-update: true
+geo-update-interval: 24
+tcp-concurrent: true
+find-process-mode: strict
+ipv6: false
+udp: true
+dns:
+  enable: true
+  prefer-h3: false
+  listen: 127.0.0.1:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - '*.arpa'
+  - localhost
+  - +.mijia.com
+  - +.io.mijia.com
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  - 114.114.114.114
+  use-hosts: true
+  nameserver:
+  - https://sm2.doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  fallback:
+  - https://1.1.1.1/dns-query
+  - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+    - 240.0.0.0/4
+    - 127.0.0.1/32
+    - 0.0.0.0/32
+    domain:
+    - +.google.com
+    - +.facebook.com
+    - +.youtube.com
+    - +.github.com
+    - +.githubusercontent.com
+    - +.telegram.org
+    - +.t.me
+    - +.openai.com
+    - +.chatgpt.com
+    - +.claude.ai
+    - +.copilot.microsoft.com
+    - +.twitter.com
+    - +.x.com
+    - +.spotify.com
+    - +.tiktok.com
+port: 7890
+socks-port: 7891
+allow-lan: false
+bind-address: 127.0.0.1
+mode: rule
+log-level: warning
+external-controller: 127.0.0.1:9090
+profile:
+  store-selected: true
+  store-fake-ip: true
+tun:
+  enable: true
+  stack: system
+  dns-hijack:
+  - any:53
+  auto-route: true
+  auto-detect-interface: true
+proxy-groups:
+- name: 节点选择
+  type: select
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Ox.png
+  proxies:
+  - 自动选择
+  - 香港
+  - 新加坡
+  - 美国
+  - DIRECT
+- name: 自动选择
+  type: url-test
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 30
+  proxies:
+  - HK-01
+  - HK-02
+  - HK-03
+  - HK-04
+  - HK-05
+  - HK-06
+  - HK-07
+  - HK-08
+  - HK-09
+  - HK-10
+  - HK-11
+  - HK-12
+  - HK-13
+  - HK-14
+  - HK-15
+  - HK-16
+  - HK-17
+  - HK-18
+  - HK-19
+  - HK-20
+  - HK-21
+  - HK-22
+  - HK-23
+  - HK-24
+  - HK-25
+  - HK-26
+  - SG-01
+  - SG-02
+  - SG-03
+  - SG-04
+  - SG-05
+  - SG-06
+  - SG-07
+  - SG-08
+  - SG-09
+  - SG-10
+  - SG-11
+  - US-01
+  - US-02
+  - US-03
+  - US-04
+  - US-05
+  - US-06
+  - US-07
+  - US-08
+  - US-09
+  - US-10
+  - US-11
+  - US-12
+  - US-13
+  - US-14
+  - US-15
+  - US-16
+- name: 香港
+  type: url-test
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 30
+  proxies:
+  - HK-01
+  - HK-02
+  - HK-03
+  - HK-04
+  - HK-05
+  - HK-06
+  - HK-07
+  - HK-08
+  - HK-09
+  - HK-10
+  - HK-11
+  - HK-12
+  - HK-13
+  - HK-14
+  - HK-15
+  - HK-16
+  - HK-17
+  - HK-18
+  - HK-19
+  - HK-20
+  - HK-21
+  - HK-22
+  - HK-23
+  - HK-24
+  - HK-25
+  - HK-26
+- name: 新加坡
+  type: url-test
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 30
+  proxies:
+  - SG-01
+  - SG-02
+  - SG-03
+  - SG-04
+  - SG-05
+  - SG-06
+  - SG-07
+  - SG-08
+  - SG-09
+  - SG-10
+  - SG-11
+- name: 美国
+  type: url-test
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 30
+  proxies:
+  - US-01
+  - US-02
+  - US-03
+  - US-04
+  - US-05
+  - US-06
+  - US-07
+  - US-08
+  - US-09
+  - US-10
+  - US-11
+  - US-12
+  - US-13
+  - US-14
+  - US-15
+  - US-16
+- name: 字节跳动
+  type: select
+  icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/TikTok.png
+  proxies:
+  - DIRECT
+  - 香港
+- name: Ai策略组
+  type: select
+  icon: https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Anthropic.png
+  proxies:
+  - 美国
+  - 新加坡
+- name: Github
+  type: select
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/GitHub_Letter.png
+  proxies:
+  - 节点选择
+  - 新加坡
+  - 美国
+- name: TikTok
+  type: select
+  icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Tiktok_04.png
+  proxies:
+  - 新加坡
+  - 美国
+  - 香港
+- name: Telegram
+  type: select
+  icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png
+  proxies:
+  - 香港
+  - 新加坡
+  - 美国
+  - DIRECT
+- name: 国外媒体
+  type: select
+  icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/senplayer(1).png
+  proxies:
+  - 香港
+  - 新加坡
+  - 美国
+  - DIRECT
+- name: 谷歌FCM
+  type: select
+  icon: https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Google.png
+  proxies:
+  - 香港
+  - 新加坡
+  - 美国
+  - DIRECT
+- name: Google
+  type: select
+  icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png
+  proxies:
+  - 香港
+  - 新加坡
+  - 美国
+  - DIRECT
+- name: 微软服务
+  type: select
+  icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/microsoft.png
+  proxies:
+  - 香港
+  - 新加坡
+  - 美国
+  - DIRECT
+- name: Apple
+  type: select
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
+  proxies:
+  - 香港
+  - 新加坡
+  - 美国
+  - DIRECT
+- name: 全球直连
+  type: select
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png
+  proxies:
+  - DIRECT
+- name: 黑名单
+  type: select
+  icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/blacklist.png
+  proxies:
+  - REJECT
+- name: 漏网之鱼
+  type: select
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+  proxies:
+  - 节点选择
+  - DIRECT
+rule-providers:
+  BM7_YouTube:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list
+    path: ./ruleset/BM7_YouTube.list
+    interval: 86400
+  BM7_Spotify:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.list
+    path: ./ruleset/BM7_Spotify.list
+    interval: 86400
+  BM7_Twitter:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.list
+    path: ./ruleset/BM7_Twitter.list
+    interval: 86400
+  BM7_OpenAI:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
+    path: ./ruleset/BM7_OpenAI.list
+    interval: 86400
+  BM7_Claude:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.list
+    path: ./ruleset/BM7_Claude.list
+    interval: 86400
+  BM7_Gemini:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.list
+    path: ./ruleset/BM7_Gemini.list
+    interval: 86400
+  BM7_Copilot:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.list
+    path: ./ruleset/BM7_Copilot.list
+    interval: 86400
+  BM7_Github:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/GitHub/GitHub.list
+    path: ./ruleset/BM7_Github.list
+    interval: 86400
+  BM7_TikTok:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list
+    path: ./ruleset/BM7_TikTok.list
+    interval: 86400
+  BM7_ByteDance:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ByteDance/ByteDance.list
+    path: ./ruleset/BM7_ByteDance.list
+    interval: 86400
+  BM7_Apple:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.list
+    path: ./ruleset/BM7_Apple.list
+    interval: 86400
+  BM7_Microsoft:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.list
+    path: ./ruleset/BM7_Microsoft.list
+    interval: 86400
+  BM7_Telegram:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list
+    path: ./ruleset/BM7_Telegram.list
+    interval: 86400
+  BM7_GoogleFCM:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleFCM/GoogleFCM.list
+    path: ./ruleset/BM7_GoogleFCM.list
+    interval: 86400
+  BM7_Google:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.list
+    path: ./ruleset/BM7_Google.list
+    interval: 86400
+  BM7_Advertising:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Advertising/Advertising.list
+    path: ./ruleset/BM7_Advertising.list
+    interval: 86400
+  BM7_Privacy:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Privacy/Privacy.list
+    path: ./ruleset/BM7_Privacy.list
+    interval: 86400
+  BM7_EasyPrivacy:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/EasyPrivacy/EasyPrivacy.list
+    path: ./ruleset/BM7_EasyPrivacy.list
+    interval: 86400
+  AdBlock:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockmihomo.yaml
+    path: ./ruleset/AdBlock.yaml
+    interval: 86400
+  远程国内直连:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://cdn.jsdelivr.net/gh/mcxiaochenn/clash-rules-cn@rules/direct-domain.yaml
+    path: ./ruleset/远程国内直连.yaml
+    interval: 86400
+  远程代理域名:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://cdn.jsdelivr.net/gh/mcxiaochenn/clash-rules-cn@rules/proxy-domain.yaml
+    path: ./ruleset/远程代理域名.yaml
+    interval: 86400
+rules:
+- DOMAIN-SUFFIX,acl4.ssr,全球直连
+- DOMAIN-SUFFIX,ip6-localhost,全球直连
+- DOMAIN-SUFFIX,ip6-loopback,全球直连
+- DOMAIN-SUFFIX,internal,全球直连
+- DOMAIN-SUFFIX,lan,全球直连
+- DOMAIN-SUFFIX,local,全球直连
+- DOMAIN-SUFFIX,localhost,全球直连
+- DOMAIN,router.asus.com,全球直连
+- DOMAIN,www.asusrouter.com,全球直连
+- DOMAIN-SUFFIX,hiwifi.com,全球直连
+- DOMAIN-SUFFIX,miwifi.com,全球直连
+- DOMAIN-SUFFIX,tplogin.cn,全球直连
+- DOMAIN-SUFFIX,routerlogin.com,全球直连
+- DOMAIN-SUFFIX,msftconnecttest.com,全球直连
+- DOMAIN-SUFFIX,msftncsi.com,全球直连
+- IP-CIDR,0.0.0.0/8,全球直连,no-resolve
+- IP-CIDR,10.0.0.0/8,全球直连,no-resolve
+- IP-CIDR,100.64.0.0/10,全球直连,no-resolve
+- IP-CIDR,127.0.0.0/8,全球直连,no-resolve
+- IP-CIDR,169.254.0.0/16,全球直连,no-resolve
+- IP-CIDR,172.16.0.0/12,全球直连,no-resolve
+- IP-CIDR,192.168.0.0/16,全球直连,no-resolve
+- IP-CIDR,198.18.0.0/16,全球直连,no-resolve
+- IP-CIDR,224.0.0.0/4,全球直连,no-resolve
+- IP-CIDR6,::1/128,全球直连,no-resolve
+- IP-CIDR6,fc00::/7,全球直连,no-resolve
+- IP-CIDR6,fe80::/10,全球直连,no-resolve
+- RULE-SET,BM7_Advertising,黑名单
+- RULE-SET,BM7_Privacy,黑名单
+- RULE-SET,BM7_EasyPrivacy,黑名单
+- RULE-SET,AdBlock,黑名单
+- RULE-SET,BM7_TikTok,TikTok
+- RULE-SET,BM7_ByteDance,字节跳动
+- RULE-SET,BM7_OpenAI,Ai策略组
+- RULE-SET,BM7_Claude,Ai策略组
+- RULE-SET,BM7_Gemini,Ai策略组
+- RULE-SET,BM7_Copilot,Ai策略组
+- RULE-SET,BM7_Github,Github
+- RULE-SET,BM7_YouTube,国外媒体
+- RULE-SET,BM7_Spotify,国外媒体
+- RULE-SET,BM7_Twitter,国外媒体
+- RULE-SET,BM7_GoogleFCM,谷歌FCM
+- RULE-SET,BM7_Google,Google
+- RULE-SET,BM7_Microsoft,微软服务
+- RULE-SET,BM7_Apple,Apple
+- RULE-SET,BM7_Telegram,Telegram
+- RULE-SET,远程国内直连,全球直连
+- RULE-SET,远程代理域名,节点选择
+- GEOIP,CN,全球直连
+- MATCH,漏网之鱼
+proxies:
+- name: HK-01
+  server: saas.sin.fan
+  port: 8443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-02
+  server: bbs.alipansou.com
+  port: 2096
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-03
+  server: idc.urkeji.com
+  port: 2087
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-04
+  server: 224322.xyz
+  port: 8443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-01
+  server: i.jpg.dog
+  port: 8443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-02
+  server: www.6i5.com
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-03
+  server: griditapp.com
+  port: 2053
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-04
+  server: serviceshub.samsclub.com
+  port: 2096
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-05
+  server: i.pixiv.re
+  port: 2096
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-05
+  server: 162.159.198.1
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-06
+  server: 151.245.90.155
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-07
+  server: 116.49.234.130
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-08
+  server: 64.90.28.28
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-09
+  server: 216.236.51.143
+  port: 1891
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-10
+  server: 45.192.247.88
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-11
+  server: 154.83.85.203
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-12
+  server: 160.25.74.237
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-13
+  server: 45.221.114.16
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-14
+  server: 39.109.109.90
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-15
+  server: 46.20.109.50
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-16
+  server: 162.159.198.1
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-17
+  server: 43.161.253.137
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-18
+  server: 122.10.119.252
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-19
+  server: 85.121.245.205
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-20
+  server: 193.134.209.165
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-21
+  server: 68.64.180.218
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-22
+  server: 149.104.29.188
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-23
+  server: 38.55.192.142
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-24
+  server: 96.9.228.241
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-25
+  server: 149.104.27.213
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: HK-26
+  server: 45.152.65.78
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-01
+  server: 162.159.198.1
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-02
+  server: 178.93.160.132
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-03
+  server: 129.121.129.25
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-04
+  server: 168.107.90.208
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-05
+  server: 152.42.212.65
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-06
+  server: 152.42.163.208
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-07
+  server: 167.150.100.46
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-08
+  server: 152.42.231.213
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-09
+  server: 178.128.125.110
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-10
+  server: 43.134.104.39
+  port: 8443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: SG-11
+  server: 216.195.195.205
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-06
+  server: 162.159.198.1
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-07
+  server: 8.217.41.114
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-08
+  server: 179.253.239.20
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-09
+  server: 179.255.127.82
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-10
+  server: 179.255.132.123
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-11
+  server: 47.57.181.17
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-12
+  server: 131.143.251.186
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-13
+  server: 179.253.232.219
+  port: 8443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-14
+  server: 179.255.123.150
+  port: 2053
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-15
+  server: 159.60.146.81
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
+- name: US-16
+  server: 159.60.146.82
+  port: 443
+  type: vless
+  uuid: 4566f111-dab8-4676-85e1-8f93346c3118
+  tls: true
+  skip-cert-verify: false
+  servername: boringniu.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: boringniu.cc.cd
