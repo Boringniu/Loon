@@ -85,7 +85,6 @@ proxy-groups:
   - 香港
   - 新加坡
   - 美国
-  - DIRECT
 - name: 自动选择
   type: url-test
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
@@ -236,7 +235,7 @@ proxy-groups:
   type: select
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/GitHub_Letter.png
   proxies:
-  - 节点选择
+  - 香港
   - 新加坡
   - 美国
 - name: TikTok
@@ -253,7 +252,6 @@ proxy-groups:
   - 香港
   - 新加坡
   - 美国
-  - DIRECT
 - name: 国外媒体
   type: select
   icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/senplayer(1).png
@@ -261,7 +259,6 @@ proxy-groups:
   - 香港
   - 新加坡
   - 美国
-  - DIRECT
 - name: 谷歌FCM
   type: select
   icon: https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Google.png
@@ -269,7 +266,6 @@ proxy-groups:
   - 香港
   - 新加坡
   - 美国
-  - DIRECT
 - name: Google
   type: select
   icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png
@@ -277,7 +273,6 @@ proxy-groups:
   - 香港
   - 新加坡
   - 美国
-  - DIRECT
 - name: 微软服务
   type: select
   icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/microsoft.png
@@ -285,7 +280,6 @@ proxy-groups:
   - 香港
   - 新加坡
   - 美国
-  - DIRECT
 - name: Apple
   type: select
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
@@ -293,7 +287,6 @@ proxy-groups:
   - 香港
   - 新加坡
   - 美国
-  - DIRECT
 - name: 全球直连
   type: select
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png
