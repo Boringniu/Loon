@@ -1,0 +1,18 @@
+#!name = Mate-翻译神器（审核版）
+#!desc = 原 Stash 规则审核版：已禁用伪造订阅状态的远程脚本
+#!author = Manus AI
+#!tag = 审核,翻译
+#!type = normal
+
+# 原 Stash 规则的匹配范围：
+# ^https:\/\/asia\.gikken\.co\/matesync\/(subscription|login|register_user|check_user)
+# 原远程脚本：
+# https://raw.githubusercontent.com/chxm1023/Rewrite/main/mate.js
+# 该脚本会修改服务端 JSON 响应，伪造永久订阅和已注册状态，因此未转换为可执行规则。
+
+[Script]
+# 已禁用：该脚本用于绕过应用订阅校验
+# http-response ^https:\/\/asia\.gikken\.co\/matesync\/(subscription|login|register_user|check_user) script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/mate.js,requires-body=true,timeout=60,tag=Mate-审核-已禁用
+
+[MITM]
+hostname = asia.gikken.co
